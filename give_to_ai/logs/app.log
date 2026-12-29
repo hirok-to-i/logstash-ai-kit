@@ -1,0 +1,9 @@
+2026-12-31 23:58:10.123 +0900 [INFO ] [order-api] 注文を受け付けました order_id=1001 amount=5400 user=taro@example.com
+31/Dec/2026:14:58:11 +0000 stock-batch WARNING 在庫が少なくなっています
+2026-12-31 23:59:59.007 +0900 [ERROR] [order-api] 決済に失敗しました order_id=1002
+java.net.SocketTimeoutException: Read timed out
+    at com.example.Payment.send(Payment.java:42)
+Caused by: java.io.IOException: closed
+!!! buffer overflow, 12 lines dropped
+31/Dec/2026:15:00:05 +0000 stock-batch INFO 棚卸しが完了しました
+2027-01-01 00:01:20.500 +0900 [DEBUG] [mail-api] 送信先を確認しました to=hanako@example.co.jp

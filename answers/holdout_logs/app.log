@@ -1,0 +1,9 @@
+2027-01-01 08:59:59.999 +0900 [ERROR] [stock-api] 在庫を取得できません order_id=2001
+java.lang.IllegalStateException: no stock
+	at com.example.Stock.get(Stock.java:10)
+	at com.example.Main.run(Main.java:5)
+2027-01-01 09:00:00.000 +0900 [WARN ] [order-api] 再試行します order_id=2001 amount=0
+30/Dec/2026:23:59:58 +0000 sales-batch ERROR 集計に失敗しました order_id=2002 amount=129800
+<?xml version="1.0"?>
+02/Jan/2027:00:00:00 +0000 sales-batch WARNING 担当者へ連絡してください mail=ops.team+night@example.org
+2027-01-02 10:20:30.040 +0900 [INFO ] [mail-api] 通知を送りました a@example.com b@example.com

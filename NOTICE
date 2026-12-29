@@ -1,0 +1,5 @@
+logstash-ai-kit
+Copyright 2026 hirok_to_i
+
+run_loop.py が作る jvm.options と log4j2.properties の項目は、
+Logstash（https://github.com/elastic/logstash、Apache License 2.0）の標準の設定にならっています。

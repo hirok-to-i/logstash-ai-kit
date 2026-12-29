@@ -1,0 +1,13 @@
+# 実行の結果。組織の利用状況や会話のIDが入るため、公開しない
+results/
+# 記事のコマンドを手で試したときにできるファイル。会話のIDやURLが入るものもある
+/events.ndjson
+/answer.md
+/logstash.conf
+/feedback.md
+/out/
+# スクリプトが自動で作るファイル
+give_to_ai/rules.md
+prompts/rules_only.md
+__pycache__/
+.DS_Store
