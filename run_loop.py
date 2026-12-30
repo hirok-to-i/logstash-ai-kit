@@ -21,7 +21,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from check import compare, report
+from check import compare, log_files, report
 
 ROOT = Path(__file__).resolve().parent
 LOGS = ROOT / "give_to_ai/logs"
@@ -90,7 +90,7 @@ def ask_ai(prompt, work, condition, model, effort, session=None):
         cmd += ["--device", "cloud", "--incognito", "--no-project"]
         cmd += ["--model", model] + (["--effort", effort] if effort else [])
         guide = CONDITIONS[condition][1]
-        for path in [ROOT / "give_to_ai" / guide, *sorted(LOGS.iterdir())]:
+        for path in [ROOT / "give_to_ai" / guide, *log_files(LOGS)]:
             cmd += ["--attach", str(path)]
     done = subprocess.run(cmd + ["-"], input=prompt, capture_output=True, text=True, encoding="utf-8")
     (work / "events.ndjson").write_text(done.stdout, encoding="utf-8")

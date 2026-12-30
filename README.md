@@ -12,6 +12,8 @@ AIにLogstashの設定ファイルを書いてもらい、動かした結果を�
 - Logstash（8.17.0で確認）
 - [Perplexity CLI](https://github.com/perplexityai/perplexity)と、Perplexityの有料プラン
 
+実際に動かして確かめたのは、macOSだけです。LinuxとWindowsでは試していません。
+
 ## 使い方
 
 ```bash

@@ -38,12 +38,17 @@ def same(a, b):
     return type(a) is type(b) and a == b
 
 
+def log_files(log_dir):
+    """ログのファイルを名前順に返す。macOSの .DS_Store などの隠しファイルは除く。"""
+    return sorted(p for p in Path(log_dir).iterdir() if not p.name.startswith("."))
+
+
 def originals(log_dir):
     """伏せた後の1行目から、元のログの行を引けるようにする。
 
     見出しに伏せた後のログを出すと、「伏せるべき」というヒントになるため。
     """
-    lines = [x for p in Path(log_dir).iterdir() for x in p.read_text(encoding="utf-8").split("\n") if x]
+    lines = [x for p in log_files(log_dir) for x in p.read_text(encoding="utf-8").split("\n") if x]
     return {MAIL.sub(r"***@\1", x): x for x in lines}
 
 
